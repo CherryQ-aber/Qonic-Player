@@ -1,0 +1,14 @@
+Upstream source archives and SHA-256 as published by Qt. Preserve notices.
+This index does not include all build recipes or replace a corresponding source offer.
+
+cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz
+91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz
+20a40732228cf0734c5b2335d4a816c1cab97dcdcc6d13073c0b1065e1c6c608  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz
+5a125bc2bede8c6512296e0f3204a9922741fd144fcae7d4a66b3c007bb125e3  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz
+8d8a27660c52c45ad71ab552968c1b073912cd09a4eb864ef67b7d6133e74fef  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtpositioning-everywhere-src-6.12.1.tar.xz
+f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtshadertools-everywhere-src-6.12.1.tar.xz
+6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz
+1bbaf9a23f807f3d1dd749b85bd9c145e8ee9ca9361e00b2321897904209d09e  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtwebchannel-everywhere-src-6.12.1.tar.xz
+a8d91e4649b22e9f606eb1f363a10f77ac82d1c22945d5ff3c88a8f7410a0d8e  https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtwebsockets-everywhere-src-6.12.1.tar.xz
+0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300  https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz
+82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3  https://download.qt.io/official_releases/qtwebengine/6.140/6.140.0/src/qtwebengine-everywhere-src-6.140.0.tar.xz

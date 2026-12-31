@@ -1,0 +1,1525 @@
+{
+  "sdk_version": "1.2.0",
+  "host_api": 1,
+  "schema_version": 1,
+  "capabilities": [
+    {
+      "capability_id": "lifecycle",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [
+        "profile",
+        "test_root",
+        "demo",
+        "status",
+        "defer"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "拒绝本次调用",
+      "documentation": "LIFECYCLE.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "resources",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [
+        "resource"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "拒绝越界或校验失败的资源",
+      "documentation": "api/storage.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "capabilities",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [
+        "capabilities.declared",
+        "capabilities.granted",
+        "capabilities.allows"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "未开放或未授权返回 False",
+      "documentation": "PERMISSIONS.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "dependencies",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [
+        "connected"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "未连接返回 False",
+      "documentation": "api/dependencies.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "runtime.v1",
+      "version": "1.2.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [
+        "runtime_available"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "未知或缺失返回 False",
+      "documentation": "api/music.md",
+      "introduced_version": "1.2.0",
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "music.sources.v1",
+      "version": "1.2.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "music.sources.v1"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "register_music_source",
+        "music_source",
+        "set_music_available"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次登记",
+      "failure_policy": "拒绝重复或跨包登记",
+      "documentation": "api/music.md",
+      "introduced_version": "1.2.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "music.sources.v1"
+      ]
+    },
+    {
+      "capability_id": "music.catalog.v1",
+      "version": "1.2.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "music.catalog.v1"
+      ],
+      "dependencies": [
+        "music.sources.v1"
+      ],
+      "supported_operations": [
+        "register_music_source"
+      ],
+      "thread_policy": "控制线程登记，目录工作线程读取",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "拒绝错误目录页",
+      "documentation": "api/music.md",
+      "introduced_version": "1.2.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "music.catalog.v1",
+        "music.sources.v1"
+      ]
+    },
+    {
+      "capability_id": "music.search.v1",
+      "version": "1.2.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "music.search.v1"
+      ],
+      "dependencies": [
+        "music.catalog.v1"
+      ],
+      "supported_operations": [
+        "register_music_source"
+      ],
+      "thread_policy": "控制线程登记，来源工作线程读取",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "拒绝越权登记、失效或不匹配的结果",
+      "documentation": "api/music.md",
+      "introduced_version": "1.2.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "music.catalog.v1",
+        "music.search.v1",
+        "music.sources.v1"
+      ]
+    },
+    {
+      "capability_id": "music.playback.v1",
+      "version": "1.2.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "music.playback.v1"
+      ],
+      "dependencies": [
+        "music.catalog.v1"
+      ],
+      "supported_operations": [
+        "register_music_source",
+        "music_playback_state"
+      ],
+      "thread_policy": "控制线程登记，来源工作线程读取",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "拒绝越权登记、失效或不匹配的结果",
+      "documentation": "api/music.md",
+      "introduced_version": "1.2.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "music.catalog.v1",
+        "music.playback.v1",
+        "music.sources.v1"
+      ]
+    },
+    {
+      "capability_id": "music.metadata.v1",
+      "version": "1.2.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "music.metadata.v1"
+      ],
+      "dependencies": [
+        "music.playback.v1"
+      ],
+      "supported_operations": [
+        "register_music_source"
+      ],
+      "thread_policy": "随播放资源返回",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "拒绝未声明或越界的歌词和封面",
+      "documentation": "api/music.md",
+      "introduced_version": "1.2.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "music.catalog.v1",
+        "music.metadata.v1",
+        "music.playback.v1",
+        "music.sources.v1"
+      ]
+    },
+    {
+      "capability_id": "music.account.v1",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/music.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "music.quality.v1",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/music.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "music.discovery.v1",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/music.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "music.mutations.v1",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/music.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "events",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "events"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "subscribe"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "订阅至释放",
+      "failure_policy": "异常撤销观察者及必要下游",
+      "documentation": "api/events.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "events"
+      ]
+    },
+    {
+      "capability_id": "storage",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "storage"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "storage",
+        "has_settings"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "当前档案，内容可持久化",
+      "failure_policy": "拒绝本次调用",
+      "documentation": "api/storage.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "storage"
+      ]
+    },
+    {
+      "capability_id": "settings",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "settings"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "settings"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "管理项登记至释放",
+      "failure_policy": "拒绝本次调用",
+      "documentation": "api/menu.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "settings"
+      ]
+    },
+    {
+      "capability_id": "menu",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "menu"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "menu",
+        "update_menu"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "菜单登记至释放",
+      "failure_policy": "拒绝本次调用",
+      "documentation": "api/menu.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "menu"
+      ]
+    },
+    {
+      "capability_id": "notification",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "notification"
+      ],
+      "dependencies": [
+        "menu"
+      ],
+      "supported_operations": [
+        "unread",
+        "notify"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "菜单有效期",
+      "failure_policy": "拒绝本次调用",
+      "documentation": "api/menu.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "menu",
+        "notification"
+      ]
+    },
+    {
+      "capability_id": "surface",
+      "version": "1.0.0",
+      "status": "adapter",
+      "provider": "host",
+      "required_permissions": [
+        "surface"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "request_surface",
+        "leave_scene"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "默认拒绝租约",
+      "documentation": "api/scene.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "surface"
+      ]
+    },
+    {
+      "capability_id": "scene",
+      "version": "1.0.0",
+      "status": "adapter",
+      "provider": "host",
+      "required_permissions": [
+        "scene"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "request_scene",
+        "leave_scene"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "默认拒绝同步租约",
+      "documentation": "api/scene.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "scene"
+      ]
+    },
+    {
+      "capability_id": "scene.ui",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "scene.ui"
+      ],
+      "dependencies": [
+        "scene",
+        "menu"
+      ],
+      "supported_operations": [
+        "scene",
+        "open_scene",
+        "invalidate_scene",
+        "sceneBridge.state",
+        "sceneBridge.active",
+        "sceneBridge.playing",
+        "sceneBridge.reducedMotion",
+        "sceneBridge.demo",
+        "sceneBridge.integrated",
+        "sceneBridge.pending",
+        "sceneBridge.asset",
+        "sceneBridge.send",
+        "sceneBridge.presented",
+        "sceneBridge.cancelPresentation",
+        "sceneBridge.close"
+      ],
+      "thread_policy": "宿主操作线程，QML 桥只在界面线程",
+      "lifecycle_scope": "票据有效期",
+      "failure_policy": "拒绝或撤回场景",
+      "documentation": "api/scene.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "menu",
+        "scene",
+        "scene.ui"
+      ]
+    },
+    {
+      "capability_id": "theme",
+      "version": "1.0.0",
+      "status": "adapter",
+      "provider": "host",
+      "required_permissions": [
+        "theme"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "theme"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "仅登记描述",
+      "documentation": "api/scene.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "theme"
+      ]
+    },
+    {
+      "capability_id": "rhythm",
+      "version": "1.0.0",
+      "status": "adapter",
+      "provider": "host",
+      "required_permissions": [
+        "rhythm"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "rhythm"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次激活",
+      "failure_policy": "无采样返回 None",
+      "documentation": "api/scene.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "rhythm"
+      ]
+    },
+    {
+      "capability_id": "activity.v1",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "activity.v1"
+      ],
+      "dependencies": [
+        "storage",
+        "events"
+      ],
+      "supported_operations": [
+        "activity_scope",
+        "activity_suspended",
+        "inhibit_activity",
+        "observe_activity",
+        "drain_activity",
+        "holdings",
+        "holdings_revision",
+        "confirm_holdings",
+        "wake_activity"
+      ],
+      "thread_policy": "控制操作、活动投递、历史预览分离",
+      "lifecycle_scope": "本档案当前授权",
+      "failure_policy": "停止接收并报告未确认记录",
+      "documentation": "api/activity.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "activity.v1",
+        "events",
+        "storage"
+      ]
+    },
+    {
+      "capability_id": "media.v1",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "media.v1"
+      ],
+      "dependencies": [
+        "activity.v1",
+        "scene.ui"
+      ],
+      "supported_operations": [
+        "capture_metadata",
+        "present_media",
+        "hide_media",
+        "sceneBridge.mediaInfo"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "本次授权或有效舞台",
+      "failure_policy": "撤销卡片或拒绝请求",
+      "documentation": "api/activity.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "activity.v1",
+        "events",
+        "media.v1",
+        "menu",
+        "scene",
+        "scene.ui",
+        "storage"
+      ]
+    },
+    {
+      "capability_id": "notice.v1",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "notice.v1"
+      ],
+      "dependencies": [
+        "notification"
+      ],
+      "supported_operations": [
+        "notice",
+        "dismiss_notice"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "当前提示令牌",
+      "failure_policy": "拒绝本次调用",
+      "documentation": "api/menu.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "menu",
+        "notice.v1",
+        "notification"
+      ]
+    },
+    {
+      "capability_id": "control.refresh",
+      "version": "1.1.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "control.refresh"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "on_refresh",
+        "request_refresh"
+      ],
+      "thread_policy": "控制线程登记和投影，工作线程可请求，纯查询除外",
+      "lifecycle_scope": "本次登记",
+      "failure_policy": "失效或无权限拒绝，重复待办合并",
+      "documentation": "api/refresh.md",
+      "introduced_version": "1.1.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "control.refresh"
+      ]
+    },
+    {
+      "capability_id": "services.provide",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "services.provide"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "services.provide"
+      ],
+      "thread_policy": "宿主操作线程",
+      "lifecycle_scope": "服务登记至撤销",
+      "failure_policy": "拒绝未声明或冲突的服务",
+      "documentation": "api/services.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "services.provide"
+      ]
+    },
+    {
+      "capability_id": "services.use",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "services.use"
+      ],
+      "dependencies": [],
+      "supported_operations": [
+        "services.discover",
+        "services.watch",
+        "services.query",
+        "services.command"
+      ],
+      "thread_policy": "非阻塞提交，按接收方串行",
+      "lifecycle_scope": "双方当前激活及服务登记",
+      "failure_policy": "SDKError 或 Outcome",
+      "documentation": "api/services.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "services.use"
+      ]
+    },
+    {
+      "capability_id": "events.publish",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "events.publish"
+      ],
+      "dependencies": [
+        "services.provide"
+      ],
+      "supported_operations": [
+        "services.publish"
+      ],
+      "thread_policy": "提供方非阻塞发布",
+      "lifecycle_scope": "服务登记至撤销",
+      "failure_policy": "拒绝或部分投递",
+      "documentation": "api/events.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "events.publish",
+        "services.provide"
+      ]
+    },
+    {
+      "capability_id": "events.subscribe",
+      "version": "1.0.0",
+      "status": "available",
+      "provider": "host",
+      "required_permissions": [
+        "events.subscribe"
+      ],
+      "dependencies": [
+        "services.use"
+      ],
+      "supported_operations": [
+        "services.subscribe"
+      ],
+      "thread_policy": "按接收方串行",
+      "lifecycle_scope": "订阅至释放",
+      "failure_policy": "异常隔离，过期丢弃",
+      "documentation": "api/events.md",
+      "introduced_version": "1.0.0",
+      "deprecated_version": null,
+      "all_permissions": [
+        "events.subscribe",
+        "services.use"
+      ]
+    },
+    {
+      "capability_id": "themes",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/visual.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "visual",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/visual.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "interaction",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/visual.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "achievements",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/gameplay.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "entitlements",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/gameplay.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "inventory",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/gameplay.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    },
+    {
+      "capability_id": "localization",
+      "version": null,
+      "status": "planned",
+      "provider": "unassigned",
+      "required_permissions": [],
+      "dependencies": [],
+      "supported_operations": [],
+      "thread_policy": "未定义",
+      "lifecycle_scope": "未开放",
+      "failure_policy": "不可调用",
+      "documentation": "proposals/gameplay.md",
+      "introduced_version": null,
+      "deprecated_version": null,
+      "all_permissions": []
+    }
+  ],
+  "tasks": [
+    {
+      "task": "监听歌曲开始播放",
+      "capability_id": "activity.v1",
+      "operation": "observe_activity",
+      "io": "同意后接收 Activity 批次，筛选 transport 的 play，adopt 是接管",
+      "unavailable": "拒绝或暂停时不记录，起点不能直接算有效次数"
+    },
+    {
+      "task": "读取当前允许公开的歌曲信息",
+      "capability_id": "media.v1",
+      "operation": "capture_metadata",
+      "io": "单独同意后开启布尔开关，从随后发生的 Activity.media 读取可选快照",
+      "unavailable": "没有当前歌曲拉取接口，无快照时隐藏，在线不取私人字段"
+    },
+    {
+      "task": "知道用户是否切换了主题",
+      "capability_id": "activity.v1",
+      "operation": "observe_activity",
+      "io": "筛选 theme.selected，读取已提交的 theme 标识",
+      "unavailable": "不可根据预览或悬停推断采用"
+    },
+    {
+      "task": "添加一个 Qonic 菜单入口",
+      "capability_id": "menu",
+      "operation": "menu",
+      "io": "键、标题和动作换取 Release",
+      "unavailable": "不可用时不插入按钮"
+    },
+    {
+      "task": "打开一个独立的扩展页面",
+      "capability_id": "scene.ui",
+      "operation": "open_scene",
+      "io": "先登记 scene，再按键申请异步主舞台",
+      "unavailable": "保留原舞台，允许用户稍后重试"
+    },
+    {
+      "task": "发送一条用户通知",
+      "capability_id": "notice.v1",
+      "operation": "notice",
+      "io": "传入菜单键、标题、详情、颜色和确认动作，替换当前提示",
+      "unavailable": "保留业务收件状态，不认定已读"
+    },
+    {
+      "task": "显示未读状态",
+      "capability_id": "notification",
+      "operation": "unread",
+      "io": "键、级别和优先级更新菜单，空串清除",
+      "unavailable": "不支持时保留扩展内未读"
+    },
+    {
+      "task": "保存扩展配置",
+      "capability_id": "storage",
+      "operation": "storage",
+      "io": "取得 Storage.settings，在私有目录写入带版本的配置",
+      "unavailable": "损坏和更高版本保留原件，进入只读"
+    },
+    {
+      "task": "登记管理页设置项",
+      "capability_id": "settings",
+      "operation": "settings",
+      "io": "标题、说明与可选动作换取 Release",
+      "unavailable": "无写权限时只展示说明"
+    },
+    {
+      "task": "保存扩展业务数据",
+      "capability_id": "storage",
+      "operation": "storage",
+      "io": "取得 Storage.data，业务自己提交和备份",
+      "unavailable": "写入失败时不发成功事件"
+    },
+    {
+      "task": "查询另一个扩展是否存在",
+      "capability_id": "dependencies",
+      "operation": "connected",
+      "io": "声明包 ID 后查询当前兼容连接，返回 bool",
+      "unavailable": "False 不能区分未装和停用，具体原因可查已声明的服务"
+    },
+    {
+      "task": "判断当前能力或操作能否使用",
+      "capability_id": "capabilities",
+      "operation": "capabilities.allows",
+      "io": "能力、操作及最低版本换取 bool，另查 granted",
+      "unavailable": "隐藏不可用入口，调用时仍需处理撤销"
+    },
+    {
+      "task": "查询服务版本及可用性",
+      "capability_id": "services.use",
+      "operation": "services.discover",
+      "io": "已声明的服务 ID 与最低版本换取 ServiceStatus",
+      "unavailable": "根据 error 降级，禁止固定轮询"
+    },
+    {
+      "task": "在依赖恢复时重新连接",
+      "capability_id": "services.use",
+      "operation": "services.watch",
+      "io": "服务 ID 和状态回调换取 Release，首次也通知",
+      "unavailable": "清空旧引用，等待新状态"
+    },
+    {
+      "task": "调用另一个扩展提供的服务",
+      "capability_id": "services.use",
+      "operation": "services.query",
+      "io": "Service、查询名、受限字段换取异步 Call",
+      "unavailable": "未知和明确否定分开处理"
+    },
+    {
+      "task": "提供一个自己的查询接口",
+      "capability_id": "services.provide",
+      "operation": "services.provide",
+      "io": "登记服务 ID 和精确处理器表，返回 Release",
+      "unavailable": "冲突或缺少处理器时不发布"
+    },
+    {
+      "task": "提交一条受控指令",
+      "capability_id": "services.use",
+      "operation": "services.command",
+      "io": "描述符、操作、参数和幂等键换取异步 Call",
+      "unavailable": "结果未知先对账，禁止隐式重试"
+    },
+    {
+      "task": "发送一个跨扩展业务事件",
+      "capability_id": "events.publish",
+      "operation": "services.publish",
+      "io": "本方服务、事实名和受限字段返回接收入队数",
+      "unavailable": "可能丢失，不能据此认定业务提交"
+    },
+    {
+      "task": "订阅跨扩展业务事件",
+      "capability_id": "events.subscribe",
+      "operation": "services.subscribe",
+      "io": "服务 ID、事实名和回调换取 Release",
+      "unavailable": "恢复后重新查询状态，按业务键去重"
+    },
+    {
+      "task": "监听宿主准备完成",
+      "capability_id": "events",
+      "operation": "subscribe",
+      "io": "host.ready 和回调换取 Release",
+      "unavailable": "没有历史回放"
+    },
+    {
+      "task": "读取扩展资源",
+      "capability_id": "resources",
+      "operation": "resource",
+      "io": "清单内 resources 相对路径换取核验后的 bytes",
+      "unavailable": "拒绝未登记资源，不拼磁盘路径"
+    },
+    {
+      "task": "在停用时释放资源",
+      "capability_id": "lifecycle",
+      "operation": "defer",
+      "io": "登记无参清理函数，返回可提前释放的 Release",
+      "unavailable": "先停生产者，再排空并关连接"
+    },
+    {
+      "task": "使用旧同步页面适配器",
+      "capability_id": "scene",
+      "operation": "request_scene",
+      "io": "按键申请，返回 bool",
+      "unavailable": "默认拒绝，新页面使用 scene.ui"
+    },
+    {
+      "task": "使用旧同步展示面",
+      "capability_id": "surface",
+      "operation": "request_surface",
+      "io": "按键申请临时租约，返回 bool",
+      "unavailable": "端口缺失就放弃展示"
+    },
+    {
+      "task": "登记兼容主题描述",
+      "capability_id": "theme",
+      "operation": "theme",
+      "io": "键和标题换取 Release，不安装渲染器",
+      "unavailable": "不改变播放器主题"
+    },
+    {
+      "task": "读取兼容节奏样本",
+      "capability_id": "rhythm",
+      "operation": "rhythm",
+      "io": "无参数，已有 RhythmFrame 或 None",
+      "unavailable": "默认无样本，不另起分析"
+    },
+    {
+      "task": "记录一次永久业务操作",
+      "capability_id": "storage",
+      "operation": "storage",
+      "io": "在自己的 SQLite 事务写资格和 Outbox.enqueue，提交后再唤醒",
+      "unavailable": "回滚不发送，写入失败保留原档案",
+      "guide": "api/delivery.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "settings",
+        "storage",
+        "services.use",
+        "services.provide"
+      ]
+    },
+    {
+      "task": "安全重复提交失败请求",
+      "capability_id": "services.use",
+      "operation": "services.command",
+      "io": "DeliveryWorker 按原键、原内容和授权恢复，未知先对账",
+      "unavailable": "离线等 watch，冲突停发，超预算人工核对",
+      "guide": "api/delivery.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "settings",
+        "storage",
+        "services.use",
+        "services.provide"
+      ]
+    },
+    {
+      "task": "查询某次操作是否已经成功",
+      "capability_id": "services.use",
+      "operation": "services.query",
+      "io": "原键、摘要和代次查 receipt，读取有状态的业务回执",
+      "unavailable": "仅明确 missing 允许同键重试，未知继续对账",
+      "guide": "api/receipts.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "settings",
+        "storage",
+        "services.use",
+        "services.provide"
+      ]
+    },
+    {
+      "task": "给用户记录一个收藏",
+      "capability_id": "services.use",
+      "operation": "services.command",
+      "io": "获准来源提交 grant 事实和证明，C1 决定归属",
+      "unavailable": "无获准规则就停止，正式包当前无签发方",
+      "guide": "api/collections.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "settings",
+        "storage",
+        "services.use",
+        "services.provide"
+      ]
+    },
+    {
+      "task": "查询用户是否拥有某个物品",
+      "capability_id": "services.use",
+      "operation": "services.query",
+      "io": "lookup 接收 item，按 status 和至多一张卡片展示",
+      "unavailable": "unknown、denied、离线与 unowned 分开",
+      "guide": "api/reader.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "menu",
+        "scene",
+        "scene.ui",
+        "services.use",
+        "events.subscribe",
+        "control.refresh"
+      ]
+    },
+    {
+      "task": "获取某个集合中允许展示的内容",
+      "capability_id": "services.use",
+      "operation": "services.query",
+      "io": "stats 取得投影版本，page 每页至多 32 张卡片",
+      "unavailable": "stale 放弃整组旧页并重新开始",
+      "guide": "api/reader.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "menu",
+        "scene",
+        "scene.ui",
+        "services.use",
+        "events.subscribe",
+        "control.refresh"
+      ]
+    },
+    {
+      "task": "监听收藏状态变化",
+      "capability_id": "events.subscribe",
+      "operation": "services.subscribe",
+      "io": "订阅空载荷 changed，再查询获准视图",
+      "unavailable": "丢失通知仍可在重进时恢复",
+      "guide": "api/refresh.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "menu",
+        "scene",
+        "scene.ui",
+        "services.use",
+        "events.subscribe",
+        "control.refresh"
+      ]
+    },
+    {
+      "task": "在服务未安装时独立运行",
+      "capability_id": "services.use",
+      "operation": "services.watch",
+      "io": "声明可选服务和可选调用能力，有权限才订阅",
+      "unavailable": "缺授权时不访问服务，独立功能继续",
+      "guide": "api/dependencies.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "menu",
+        "scene",
+        "scene.ui",
+        "services.use",
+        "events.subscribe",
+        "control.refresh"
+      ]
+    },
+    {
+      "task": "在页面重新打开时恢复最新状态",
+      "capability_id": "control.refresh",
+      "operation": "request_refresh",
+      "io": "open 主动查询，异步结果经 on_refresh 投影到控制线程",
+      "unavailable": "退出释放登记，旧回调不触及新页面",
+      "guide": "api/refresh.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "menu",
+        "scene",
+        "scene.ui",
+        "services.use",
+        "events.subscribe",
+        "control.refresh"
+      ]
+    },
+    {
+      "task": "安全清除本扩展数据",
+      "capability_id": "settings",
+      "operation": "settings",
+      "io": "本包二次确认，事务清除并换代，显式重新同步另行申请",
+      "unavailable": "失败保留原档案，旧业务不得自动再发",
+      "guide": "api/storage.md",
+      "min_sdk": "1.1.0",
+      "sample_permissions": [
+        "storage",
+        "settings",
+        "services.provide",
+        "events.publish"
+      ]
+    },
+    {
+      "task": "查询宿主运行组件",
+      "capability_id": "runtime.v1",
+      "operation": "runtime_available",
+      "io": "传 qt.webengine 返回部署预检布尔值",
+      "unavailable": "隐藏需要该运行组件的功能"
+    },
+    {
+      "task": "查询本次登记的音乐源",
+      "capability_id": "music.sources.v1",
+      "operation": "music_source",
+      "io": "返回自己的 MusicSource 或 None，切换可用性用 set_music_available",
+      "unavailable": "释放旧引用，等待下一次登记"
+    },
+    {
+      "task": "注册一个音乐源和目录",
+      "capability_id": "music.catalog.v1",
+      "operation": "register_music_source",
+      "io": "MusicSource 和 browse 换取 Release，目录返回 MusicPage",
+      "unavailable": "登记冲突时停止，保留原来源"
+    },
+    {
+      "task": "提供歌曲搜索",
+      "capability_id": "music.search.v1",
+      "operation": "register_music_source",
+      "io": "声明 search，按 MusicQuery 的类型、文本和分页返回 MusicPage",
+      "unavailable": "不声明则隐藏搜索"
+    },
+    {
+      "task": "交接可播放资源",
+      "capability_id": "music.playback.v1",
+      "operation": "register_music_source",
+      "io": "声明 playback，按 MusicRecording 复核并返回 MusicAudio",
+      "unavailable": "失效时停止该录音，保留队列"
+    },
+    {
+      "task": "查询自己的播放状态",
+      "capability_id": "music.playback.v1",
+      "operation": "music_playback_state",
+      "io": "仅本次登记的播放状态字符串",
+      "unavailable": "无本来源活动播放时为 idle"
+    },
+    {
+      "task": "提供同步歌词或封面",
+      "capability_id": "music.metadata.v1",
+      "operation": "register_music_source",
+      "io": "独立声明 lyrics 或 artwork，随 MusicAudio 交接 LRC 或 PNG",
+      "unavailable": "省略未声明的资源"
+    },
+    {
+      "task": "连接平台账号",
+      "capability_id": "music.account.v1",
+      "operation": null,
+      "io": "登录、账号范围和退出仍由平台适配器处理",
+      "unavailable": "不可读取平台凭据"
+    },
+    {
+      "task": "切换平台音质",
+      "capability_id": "music.quality.v1",
+      "operation": null,
+      "io": "候选音质需独立核验",
+      "unavailable": "不显示选择器"
+    },
+    {
+      "task": "发布平台推荐",
+      "capability_id": "music.discovery.v1",
+      "operation": null,
+      "io": "个性化栏目需账号范围与同意",
+      "unavailable": "使用公开目录"
+    },
+    {
+      "task": "写入平台红心或歌单",
+      "capability_id": "music.mutations.v1",
+      "operation": null,
+      "io": "须绑定账号、对象、意图和不确定回执",
+      "unavailable": "禁止以通用收藏代写"
+    },
+    {
+      "task": "让一个物体响应鼠标点击",
+      "capability_id": "interaction",
+      "operation": null,
+      "io": "跨主题命中和证据尚未开放",
+      "unavailable": "自有页面可用 TapHandler，不能伪造场景外点击"
+    },
+    {
+      "task": "根据节奏驱动动画",
+      "capability_id": "visual",
+      "operation": null,
+      "io": "尚无受支持的高频订阅",
+      "unavailable": "静态显示，尊重减弱动态设置"
+    },
+    {
+      "task": "提交一条成就发现证据",
+      "capability_id": "achievements",
+      "operation": null,
+      "io": "尚无 A6 公共证据提交契约",
+      "unavailable": "只用模拟事件练习，不能写成就档案"
+    },
+    {
+      "task": "解锁一个新主题",
+      "capability_id": "themes",
+      "operation": null,
+      "io": "尚无主题安装或激活服务",
+      "unavailable": "继续使用播放器原主题"
+    },
+    {
+      "task": "把收藏品展示在另一个主题中",
+      "capability_id": "themes",
+      "operation": null,
+      "io": "跨主题渲染提案，当前只能接入自有扩展页面",
+      "unavailable": "用独立只读展示模板"
+    },
+    {
+      "task": "检查或授予主题权益",
+      "capability_id": "entitlements",
+      "operation": null,
+      "io": "尚无可靠权益账本",
+      "unavailable": "不把临时事件当凭证"
+    },
+    {
+      "task": "增加或消耗物品",
+      "capability_id": "inventory",
+      "operation": null,
+      "io": "尚无库存指令",
+      "unavailable": "不得用本地计数冒充跨服务库存"
+    },
+    {
+      "task": "获取通用本地化服务",
+      "capability_id": "localization",
+      "operation": null,
+      "io": "尚无动态翻译服务",
+      "unavailable": "使用 Manifest 默认文案及 locales"
+    }
+  ],
+  "services": [
+    {
+      "provider": "qonic.collections",
+      "provider_version": "0.1.0",
+      "status": "available",
+      "min_sdk": "1.1.0",
+      "provider_permissions": [
+        "storage",
+        "settings",
+        "services.provide",
+        "events.publish"
+      ],
+      "documentation": "api/collections.md",
+      "consumer_permissions": [
+        "services.use"
+      ],
+      "subscription_permissions": [
+        "events.subscribe",
+        "services.use"
+      ],
+      "requires_active_provider": true,
+      "issuer_policy": "reviewed-rules-only",
+      "id": "qonic.collections.v1",
+      "version": "1.0.0",
+      "queries": {
+        "lookup": {
+          "input": {
+            "item": "reference"
+          },
+          "output": {
+            "status": [
+              "owned",
+              "unowned",
+              "unknown",
+              "denied"
+            ],
+            "cards": "display_page"
+          }
+        },
+        "stats": {
+          "input": {
+            "collection": "reference"
+          },
+          "output": {
+            "status": [
+              "ready",
+              "unknown",
+              "denied"
+            ],
+            "version": "business_key",
+            "total": "int",
+            "owned": "int"
+          }
+        },
+        "page": {
+          "input": {
+            "collection": "reference",
+            "offset": "offset",
+            "limit": "limit",
+            "version": "business_key"
+          },
+          "output": {
+            "status": [
+              "ready",
+              "unknown",
+              "denied",
+              "stale",
+              "invalid"
+            ],
+            "version": "business_key",
+            "next_offset": "offset",
+            "more": "bool",
+            "cards": "display_page"
+          }
+        },
+        "epoch": {
+          "input": {},
+          "output": {
+            "allowed": "bool",
+            "epoch": "business_key"
+          }
+        },
+        "receipt": {
+          "input": {
+            "business": "business_key",
+            "digest": "fingerprint",
+            "epoch": "business_key"
+          },
+          "output": {
+            "status": [
+              "succeeded",
+              "denied",
+              "conflict",
+              "expired",
+              "unknown",
+              "missing",
+              "restricted"
+            ],
+            "receipt": "business_key",
+            "digest": "fingerprint",
+            "result": "reference"
+          }
+        }
+      },
+      "commands": {
+        "grant": {
+          "input": {
+            "epoch": "business_key",
+            "fact": "reference",
+            "revision": "int",
+            "proof": "business_key",
+            "evidence": "fingerprint"
+          },
+          "output": {
+            "status": [
+              "succeeded",
+              "denied",
+              "conflict",
+              "expired",
+              "unknown",
+              "missing",
+              "restricted"
+            ],
+            "receipt": "business_key",
+            "digest": "fingerprint",
+            "result": "reference"
+          }
+        }
+      },
+      "events": {
+        "changed": {}
+      }
+    }
+  ],
+  "delivery": {
+    "status": "available",
+    "min_sdk": "1.1.0",
+    "permissions": [
+      "storage",
+      "services.use"
+    ],
+    "documentation": "api/delivery.md",
+    "recovery": "api/receipts.md",
+    "states": [
+      "waiting",
+      "offline",
+      "processing",
+      "awaiting_ack",
+      "succeeded",
+      "denied",
+      "result_unknown",
+      "retry",
+      "restricted",
+      "manual",
+      "cancelled",
+      "expired",
+      "conflict"
+    ],
+    "exports": [
+      "Outbox",
+      "Delivery",
+      "DeliveryState",
+      "DeliveryWorker",
+      "business_digest"
+    ]
+  },
+  "field_kinds": [
+    "bool",
+    "int",
+    "choice",
+    "business_key",
+    "fingerprint",
+    "reference",
+    "offset",
+    "limit",
+    "display_page"
+  ]
+}

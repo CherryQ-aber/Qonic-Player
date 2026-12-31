@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 1,
+  "id": "aurora.counter",
+  "name": "pulse_counter",
+  "displayName": "轻触计数",
+  "author": "Aurora Lab",
+  "description": "在主菜单添加本地计数器，仅在点击时写入自己的存档。",
+  "version": "1.0.0",
+  "category": "tools",
+  "icon": "resources/icon.svg",
+  "apiVersion": 1,
+  "minHostVersion": "0.1.0",
+  "minSdkVersion": "1.1.0",
+  "entry": "pulse_counter.plugin",
+  "capabilities": [
+    "menu",
+    "storage"
+  ],
+  "activation": [
+    "onPlayerReady"
+  ],
+  "dependencies": [],
+  "optionalDependencies": [],
+  "enabledByDefault": false,
+  "files": {
+    "resources/README.txt": "349599b3e21ad30a9335e0a9f5090c648634835f0b414117968a004a77bcc891",
+    "resources/icon.svg": "0d773f3b1a5141f30490adcd340881bf4c832fe6c6949ee7d1514098da799684",
+    "src/pulse_counter/__init__.py": "ab9eb66c722666640b06d3379d1661abd7388781985a4ade54bfce538f85cc15",
+    "src/pulse_counter/plugin.py": "daadcd8cd39fa36bf285f65c97632988c87d202193d23567908c982764287dd2"
+  }
+}

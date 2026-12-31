@@ -1,0 +1,4 @@
+# Preserve the exact source bytes used for the shader and file checksums.
+* -text
+*.png binary
+*.qsb binary

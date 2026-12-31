@@ -1,0 +1,43 @@
+#include <windows.h>
+#include "version.h"
+#ifndef QONIC_PRODUCT
+#define QONIC_PRODUCT "Qonic Player\0"
+#endif
+
+#ifndef QONIC_COMPANY
+#define QONIC_COMPANY "CherryQ Studio\0"
+#endif
+
+1 ICON "Qonic.ico"
+
+1 VERSIONINFO
+ FILEVERSION WINDOWS_VERSION
+ PRODUCTVERSION WINDOWS_VERSION
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef STABLE_BUILD
+ FILEFLAGS 0
+#else
+ FILEFLAGS VS_FF_PRERELEASE
+#endif
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", QONIC_COMPANY
+            VALUE "FileDescription", APP_TITLE
+            VALUE "FileVersion", FILE_REVISION
+            VALUE "InternalName", "QonicPlayer\0"
+            VALUE "OriginalFilename", "QonicPlayer.exe\0"
+            VALUE "ProductName", QONIC_PRODUCT
+            VALUE "ProductVersion", DISPLAY_VERSION
+            VALUE "Comments", BUILD_ID
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

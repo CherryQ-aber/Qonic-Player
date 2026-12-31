@@ -1,0 +1,61 @@
+{
+  "manifestVersion": 1,
+  "id": "example.music.provider",
+  "name": "example_music",
+  "displayName": "Example Music",
+  "author": "Example Lab",
+  "description": "离线示例音乐源，提供三段合成测试信号、同步文本、封面和两个测试歌单。无需联网或登录。",
+  "version": "1.0.0",
+  "category": "tools",
+  "icon": "resources/icon.svg",
+  "apiVersion": 1,
+  "minHostVersion": "0.1.0",
+  "minSdkVersion": "1.2.0",
+  "entry": "example_music.plugin",
+  "capabilities": [
+    "music.sources.v1",
+    "music.catalog.v1",
+    "music.search.v1",
+    "music.playback.v1",
+    "music.metadata.v1",
+    "menu"
+  ],
+  "capabilityDependencies": [
+    {
+      "id": "music.sources.v1",
+      "minVersion": "1.2.0",
+      "optional": false
+    },
+    {
+      "id": "music.catalog.v1",
+      "minVersion": "1.2.0",
+      "optional": false
+    },
+    {
+      "id": "music.search.v1",
+      "minVersion": "1.2.0",
+      "optional": false
+    },
+    {
+      "id": "music.playback.v1",
+      "minVersion": "1.2.0",
+      "optional": false
+    },
+    {
+      "id": "music.metadata.v1",
+      "minVersion": "1.2.0",
+      "optional": false
+    }
+  ],
+  "activation": [
+    "onPlayerReady"
+  ],
+  "dependencies": [],
+  "optionalDependencies": [],
+  "enabledByDefault": false,
+  "files": {
+    "resources/icon.svg": "cb1a92772ece90833434f44d512240e73cfbf62ea710524ea574cb106774baf1",
+    "src/example_music/__init__.py": "34a8f6faf772d080258854a84826c98a076e2d8930bbe7f1feb0b4311c9e0746",
+    "src/example_music/plugin.py": "6fa17d3e71f323060ef607bb242c6d9682451888ecd7f30d9e28a556bb5d3797"
+  }
+}

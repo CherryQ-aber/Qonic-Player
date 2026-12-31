@@ -1,0 +1,170 @@
+{
+  "qml/components/echo/beach.png": {
+    "sha256": "83ce49f33183541aba9645956426bd60a35393ec1b28b95229960fd73243a09f",
+    "width": 1920,
+    "height": 1080,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/beach_crab.png": {
+    "sha256": "9ca3fe0e5b3f77860b63353b5d77e23524efba7a90848ba758f40bb27c413d54",
+    "width": 1254,
+    "height": 1254,
+    "consumer": "qml/components/EchoBeach.qml",
+    "role": "海滩前景"
+  },
+  "qml/components/echo/beach_sand.png": {
+    "sha256": "d39b43663ce4a94c98a843989c167854ca365004244daae72b908a235e9d41f2",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoBeach.qml",
+    "role": "海滩前景"
+  },
+  "qml/components/echo/deep.png": {
+    "sha256": "ad2774396fc4f2278dbbc8b0361d915c669ac90bb31ceb46c9a4ce96941bcc48",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/deep_jelly.png": {
+    "sha256": "73dbbafabba19d10c7824ad93816f6fe5edf91b84fc2889e06e34a51cbe964b1",
+    "width": 992,
+    "height": 1586,
+    "consumer": "qml/components/EchoDeep.qml",
+    "role": "深海水面与生物"
+  },
+  "qml/components/echo/deep_water.png": {
+    "sha256": "e2e2578de9fdec752b8e935ef18641d02ae46d9d8cd2c3dd1c5b903942f9f6c9",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoDeep.qml",
+    "role": "深海水面与生物"
+  },
+  "qml/components/echo/deep_whale.png": {
+    "sha256": "584e8318c3b0657132a3ef275519b1c0ea94a566a0463139cd6b0de51fecd353",
+    "width": 1774,
+    "height": 887,
+    "consumer": "qml/components/EchoDeep.qml",
+    "role": "深海水面与生物"
+  },
+  "qml/components/echo/fox.png": {
+    "sha256": "e4005770056c041f7eae3f7f35251a00d3c5e795c90f7f4c6440c26f87ceb77b",
+    "width": 887,
+    "height": 1774,
+    "consumer": "qml/components/EchoWorld.qml",
+    "role": "动物叠层"
+  },
+  "qml/components/echo/ink.png": {
+    "sha256": "d9e25e2a06f2f111a5f5f503e92ebff919011ebc6b9d5b813711c62f66291252",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/koi.png": {
+    "sha256": "c187ef59b2cbb6bd42cc8972077c3d979b1b4e18c7500dca23786f6ad41eeb48",
+    "width": 887,
+    "height": 1774,
+    "consumer": "qml/components/EchoWorld.qml",
+    "role": "动物叠层"
+  },
+  "qml/components/echo/lotus.png": {
+    "sha256": "f81264beb6be0533fcecd26696bf7c160f48072ae0d5311c29cbef2d4d39da03",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/nap.png": {
+    "sha256": "fa8b5dd99cb75fc54f6ae47ffb7a1b719c3d834d2c67e2dc3d7b33b1a697c7bc",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/neon.png": {
+    "sha256": "bb45c8d6fc3080c487faf7c73a78b625ff89b98047f175e5e0c34c8228987424",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/paw.png": {
+    "sha256": "91f6dcf6aed55130a5314ff63586285bda138328742d11fb089a223fd2dfb018",
+    "width": 887,
+    "height": 1774,
+    "consumer": "qml/components/EchoWorld.qml",
+    "role": "动物叠层"
+  },
+  "qml/components/echo/snow.png": {
+    "sha256": "75885f99d253128d3e861672f8d51781524c0a3ae6466dadd91ebe1ea1029001",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/study.png": {
+    "sha256": "8bef060bbdee88095d40bc1fbe92f22e8247a2c34f3dca6bcd063ae831a33802",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/study_butterfly.png": {
+    "sha256": "35fd2fb7b2af6f8136513e8f5a57303f6ef7e7359c900afbd014519fe356743c",
+    "width": 1536,
+    "height": 1024,
+    "consumer": "qml/components/EchoStudy.qml",
+    "role": "书房叠层"
+  },
+  "qml/components/echo/study_desk.png": {
+    "sha256": "72b324664eb6c509c12db1c1ebe9401675597aa464c1614e40753d403985cea2",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStudy.qml",
+    "role": "书房叠层"
+  },
+  "qml/components/echo/study_plates.png": {
+    "sha256": "452ca0a7015427653fdf17b48892b82282591843c3e42570d3e005646a196627",
+    "width": 1254,
+    "height": 1254,
+    "consumer": "qml/components/EchoCore.qml",
+    "role": "唱片叠层"
+  },
+  "qml/components/echo/study_stock.png": {
+    "sha256": "5a4903a4445ed69eacc5c79a403124b96f12f438d2ca021d1ea7a0fc0a628f45",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStudy.qml",
+    "role": "书房叠层"
+  },
+  "qml/components/echo/train.png": {
+    "sha256": "a5d24d694f3a0b3031a1c5d14753119d67a23649c5ff5f420662fb6108068938",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/echo/walnut.png": {
+    "sha256": "5662d0771dfef6ea7fb96b6264812539a4df7ffd59a81e4ba5a8e7230795a634",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/EchoStyle.js",
+    "role": "背景纹理"
+  },
+  "qml/components/rave/club.png": {
+    "sha256": "6b921597768004e63908f35e8f7909cc41541d14cae11002efe6b365b18812f6",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/RaveCore.qml",
+    "role": "舞台背景"
+  },
+  "qml/components/rave/festival.png": {
+    "sha256": "bbc17544e80ea3dbe87e401eee03d6e4a3029b3a2c1b70d118210ed08e78bebd",
+    "width": 1672,
+    "height": 941,
+    "consumer": "qml/components/RaveCore.qml",
+    "role": "舞台背景"
+  }
+}

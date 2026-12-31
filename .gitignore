@@ -1,0 +1,14 @@
+/.venv/
+/build/
+/dist/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.qonicext
+*.qonickey
+*.pem
+*.pfx
+*.key
+*.log
+*.sqlite*
+.env

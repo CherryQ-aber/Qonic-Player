@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qonic-player"
+dynamic = ["version"]
+description = "Qonic Player local music player and library"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+dependencies = [
+    # Keep Windows playback, QML and the checked-in Qt shader packages on the tested runtime.
+    "PySide6==6.12.1; sys_platform == 'win32'",
+    "PySide6>=6.8,<7; sys_platform != 'win32'",
+    "mutagen>=1.47,<2",
+    "numpy>=1.26,<3",
+    "librosa>=0.11,<1",
+    "soundfile>=0.12.1,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "psutil>=5.9", "packaging>=23"]
+
+[project.scripts]
+qonic-player = "qonic_player.bootstrap.application:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "qonic_extension_api._host.VERSION"}
+
+[tool.setuptools.packages.find]
+namespaces = false
+include = ["qonic_player", "qonic_player.*", "qonic_extension_api", "qonic_ext", "qml"]
+exclude = ["extensions", "extensions.*", "tests", "tests.*"]
+
+[tool.setuptools.package-data]
+qml = ["*.qml", "**/*.qml", "**/*.js", "**/*.png", "**/*.svg", "shaders/*.json",
+       "shaders/*.frag", "shaders/*.vert", "shaders/*.glsl", "shaders/*.qsb"]
+
+[tool.setuptools.exclude-package-data]
+qml = ["tests/*", "tests/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

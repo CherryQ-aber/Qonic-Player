@@ -1,0 +1,121 @@
+Qonic Player 1.0.0 · Cherry Q · Windows x64
+第三方组件声明 / Third-party notices
+
+版本记录见 version.json。files.json 按相对路径、字节数、SHA-256 和归属列出程序文件。
+licenses/player.tsv 与 licenses/engine.tsv 逐项标明锁定的 Python 分发、许可标识、来源
+和版权文件，路径分别相对于 player/packages 和 engine/packages。保留这些位置的原始
+声明、许可证及其中署名。全部第三方材料归各自权利人所有。不得从这份清单推断平台
+合作、音乐使用权、专利实施权或额外再分发权。独立扩展由其各自条款约束。
+
+Python
+CPython 3.14.5 embedded amd64，两套运行环境包含各自的 LICENSE.txt。
+保留 Python 软件基金会及随附组件（含 OpenSSL、libffi、SQLite 等）的声明。
+按应用目录重写模块搜索路径，仅选用运行时需要的嵌入式组件。
+https://www.python.org/downloads/release/python-3145/
+https://docs.python.org/3.14/license.html
+
+Qt 6.12.1、Qt for Python / PySide6 与 Shiboken6 6.12.1
+本程序使用 LGPLv3 选项下的动态库，含 Qt Shader Tools 运行库。未分发 qsb 命令行工具。
+This program uses Qt under the GNU Lesser General Public License, version 3.
+Qt WebEngine 和 Qt PDF 分发为 6.12.1.140。WebEngine 运行库 6.140.0，
+Chromium 基线 140.0.7339.264。Chromium、PDFium、Mesa 等组件另有各自的许可。
+Qt 的商业许可提示随原始 Python 包保留，不表示本软件已取得商业许可。
+见 licenses/Qt-attributions.txt、licenses/Chromium-PDF-attributions.txt 和
+licenses/Qt-source-index.txt。索引列出上游源包及官方哈希，在线署名页与精确源码
+可能存在补丁级差异。许可正文见 licenses/LGPL-3.0-only.txt、GPL-3.0-only.txt、
+LGPL-2.1-only.txt 和 GPL-2.0-only.txt。
+https://doc.qt.io/qt-6/licenses-used-in-qt.html
+https://doc.qt.io/qtforpython-6/licenses.html
+https://doc.qt.io/qtwebengine/qtwebengine-licensing.html
+https://doc.qt.io/qtpdf/qtpdf-licensing.html
+
+LGPL 组件的修改与替换
+允许按相应许可证自行修改、替换和重新链接相关库，为调试这些修改可逆向工程。
+完全退出并备份后，可在独立程序副本原路径放入相同架构与 ABI 的兼容库。
+软件更新校验会拒绝覆盖已改动的程序。请另外保存修改并在新副本中重新应用。
+Users may replace the LGPL libraries and reverse engineer this application for debugging
+their modifications to those libraries. Keep local modifications in a separate copy.
+
+多媒体
+本程序使用 FFmpeg。Qt Multimedia 加载 FFmpeg 9.0.2 共享库，LGPL 2.1 或更新版本。
+media/ffmpeg.exe 和 media/ffprobe.exe 为单独调用的 Gyan 8.1.1 full_build，
+按其 -L 输出适用 GPLv3 或更新版本，启用静态链接和 libx264 等编解码器。
+完整版本、许可自报和配置见 licenses/FFmpeg-builds.txt。
+https://ffmpeg.org/legal.html
+https://www.gyan.dev/ffmpeg/builds/
+https://code.videolan.org/videolan/x264
+音频元数据与格式校验使用 Mutagen 1.48.1（GPL-2.0-or-later）。
+https://mutagen.readthedocs.io/
+SoundFile 0.14.0 含 libsndfile，另有 python-soxr 1.2.0 与其原生库及 PFFFT 等
+随附组件。请查阅 _soundfile_data/COPYING 和 soxr 分发中的原始声明。
+https://github.com/libsndfile/libsndfile
+https://github.com/dofuuz/python-soxr
+certifi 2026.11.20 的证书集合保留 PEM 形式及随附说明。参见 licenses/MPL-2.0.txt。
+https://pypi.org/project/certifi/2026.11.20/
+
+节奏引擎
+Beat This! 1.1.0 及已发表的 Final0 权重，作者 Francesco Foscarin、Jan Schlüter、
+Gerhard Widmer 等。上游将代码及发布的模型权重标为 MIT，原文见 engine/packages
+内 beat_this 分发的 LICENSE。未附训练音频。上游提醒用户自行评估训练素材权利。
+engine/final0.ckpt SHA-256
+8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331
+推理使用 CPU 版 PyTorch、torchaudio 与 madmom 的 DBN 代码。
+保留 madmom 的代码及模型许可说明，未使用其预训练模型文件或训练数据。
+https://github.com/CPJKU/beat_this#license
+https://github.com/CPJKU/madmom/blob/27f032e8947204902c675e5e341a3faf5dc86dae/LICENSE
+https://github.com/pytorch/pytorch
+
+Windows
+Microsoft Visual C++ Redistributable x64，含 VC145 14.52.37025 与依赖包自带的
+运行库。受 Microsoft 适用的许可和可再分发清单约束。
+https://learn.microsoft.com/visualstudio/releases/2026/redistribution
+应用使用系统字体和字体回退。未附项目字体包。
+
+部分视觉与动画实现参考 osu! 和 osu!framework。以下保留 ppy 的两份 MIT 声明。
+
+osu!
+Copyright (c) 2025 ppy Pty Ltd <contact@ppy.sh>.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+osu!framework
+Copyright (c) 2024 ppy Pty Ltd <contact@ppy.sh>.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+发行状态
+本项目原创代码采用 GPL-3.0-or-later。第三方保留原条款。Mutagen 许可可选择
+GPL 第 3 版。仍需落实对应源码、编译与重链接材料、素材授权和随附原生库条款。
+上述上游链接仅作溯源，当前构建不得公开分发。
