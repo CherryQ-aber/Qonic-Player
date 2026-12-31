@@ -38,11 +38,11 @@ their modifications to those libraries. Keep local modifications in a separate c
 
 多媒体
 本程序使用 FFmpeg。Qt Multimedia 加载 FFmpeg 9.0.2 共享库，LGPL 2.1 或更新版本。
-media/ffmpeg.exe 和 media/ffprobe.exe 为单独调用的 Gyan 8.1.1 full_build，
+media/ffmpeg.exe 和 media/ffprobe.exe 为单独调用的 FFmpeg 8.1.1 源码构建，
 按其 -L 输出适用 GPLv3 或更新版本，启用静态链接和 libx264 等编解码器。
 完整版本、许可自报和配置见 licenses/FFmpeg-builds.txt。
 https://ffmpeg.org/legal.html
-https://www.gyan.dev/ffmpeg/builds/
+https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz
 https://code.videolan.org/videolan/x264
 音频元数据与格式校验使用 Mutagen 1.48.1（GPL-2.0-or-later）。
 https://mutagen.readthedocs.io/
@@ -66,8 +66,7 @@ https://github.com/CPJKU/madmom/blob/27f032e8947204902c675e5e341a3faf5dc86dae/LI
 https://github.com/pytorch/pytorch
 
 Windows
-Microsoft Visual C++ Redistributable x64，含 VC145 14.52.37025 与依赖包自带的
-运行库。受 Microsoft 适用的许可和可再分发清单约束。
+Microsoft Visual C++ Redistributable x64，采用 VC145 14.52.37025 原样运行库。受 Microsoft 适用的许可和可再分发清单约束。
 https://learn.microsoft.com/visualstudio/releases/2026/redistribution
 应用使用系统字体和字体回退。未附项目字体包。
 
@@ -116,6 +115,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 发行状态
-本项目原创代码采用 GPL-3.0-or-later。第三方保留原条款。Mutagen 许可可选择
-GPL 第 3 版。仍需落实对应源码、编译与重链接材料、素材授权和随附原生库条款。
-上述上游链接仅作溯源，当前构建不得公开分发。
+原创部分按 GPL-3.0-or-later 提供。独立推理进程的限定许可及相应源码说明见
+licenses/Qonic-runtime.txt，Intel 原文见 Intel-OpenMP.txt 和 Intel-third-party-programs.txt。
+编解码组件声明见 licenses/Media-runtime.txt。
+本版本的程序源码、构建脚本及第三方对应源码见以下发行页的两个源码包。
+https://github.com/CherryQ-aber/Qonic-Player/releases/tag/v1.0.0
+Qonic-Player-1.0.0-source.zip / Qonic-Player-1.0.0-third-party-source.zip

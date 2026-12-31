@@ -2,11 +2,11 @@
 
 [返回首页](../README.md) · [界面图览](GALLERY.md) · [隐私与备份](../PRIVACY.md)
 
-本指南对应 Windows x64 1.0.0。**目前只开放源码。** 开发者请先看[从源码构建](../BUILDING.md)。下列成品下载和在线更新步骤在相应版本发布后适用。
+本指南对应 Windows x64 1.0.0。安装器未经 Windows 代码签名，系统可能显示未知发布者，请先对照随附校验值。开发者请先看[从源码构建](../BUILDING.md)。
 
 ## 选择一种安装方式
 
-请从[下载页](../README.md)选择安装版或免安装版，同时下载同版本的 `SHA256SUMS.txt`。在下载目录打开 PowerShell，按所选版本运行下面的一行命令。对照文件名和全部 64 位十六进制字符，大小写可忽略。文件不符请停止，重新核实下载来源。相同的校验值也不能代替可信来源或 Windows 签名。
+请从[下载页](https://github.com/CherryQ-aber/Qonic-Player/releases/tag/v1.0.0)选择安装版或免安装版，同时下载同版本的 `SHA256SUMS.txt`。在下载目录打开 PowerShell，按所选版本运行下面的一行命令。对照文件名和全部 64 位十六进制字符，大小写可忽略。文件不符请停止，重新核实下载来源。相同的校验值也不能代替可信来源或 Windows 签名。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\QonicPlayer-1.0.0-Setup-x64.exe'

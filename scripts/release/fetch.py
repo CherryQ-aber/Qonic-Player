@@ -19,8 +19,11 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "build" / "release-inputs"
 HOSTS = {"www.python.org", "files.pythonhosted.org", "download-r2.pytorch.org", "github.com",
-         "codeload.github.com", "raw.githubusercontent.com", "cloud.cp.jku.at"}
-REDIRECTS = HOSTS | {"release-assets.githubusercontent.com", "download.pytorch.org"}
+         "codeload.github.com", "raw.githubusercontent.com", "cloud.cp.jku.at",
+         "api.nuget.org", "repo.msys2.org", "code.videolan.org", "ffmpeg.org", "zlib.net",
+         "download.qt.io"}
+REDIRECTS = HOSTS | {"release-assets.githubusercontent.com", "download.pytorch.org",
+                     "globalcdn.nuget.org", "mirror.msys2.org", "www.ffmpeg.org"}
 
 
 def sha(path):
@@ -100,7 +103,8 @@ def build_dbn(cache):
 
 
 def unpack(cache):
-    from .inputs import MEDIA
+    from .native import prepare_openmp
+    from .media import build
     for name in ("python.zip", "final0.ckpt"):
         dest = WORK / name
         src = cache / name
@@ -108,15 +112,8 @@ def unpack(cache):
             shutil.copyfile(src, dest)
         if sha(dest) != sha(src):
             raise ValueError(f"Check cached file {name}")
-    with ZipFile(cache / "ffmpeg.zip") as archive:
-        for name, digest in MEDIA.items():
-            item, = [n for n in archive.namelist() if n.endswith("/bin/" + name)]
-            target = WORK / name
-            if not target.exists():
-                with archive.open(item) as src, target.open("xb") as out:
-                    shutil.copyfileobj(src, out)
-            if sha(target) != digest:
-                raise ValueError(f"Media build mismatch: {name}")
+    prepare_openmp(cache)
+    build(cache)
 
 
 def main():
@@ -133,7 +130,8 @@ def main():
         if path.resolve() != path:
             raise ValueError("Choose an ordinary local directory")
         path.mkdir(parents=True, exist_ok=True)
-    lock = json.loads((ROOT / "dependencies/windows.json").read_bytes())
+    from .media import entries
+    lock = json.loads((ROOT / "dependencies/windows.json").read_bytes()) | entries()
     with ThreadPoolExecutor(max_workers=4) as pool:
         paths = list(pool.map(lambda pair: acquire(cache, args.offline, pair), lock.items()))
     print("Verified", len(paths), "inputs", flush=True)
@@ -143,7 +141,7 @@ def main():
         *(str(p) for p in paths if p.suffix == ".whl"))
     unpack(cache)
     build_dbn(cache)
-    print("Windows inputs ready. Run Build_Qonic_Release.bat --candidate")
+    print("Windows inputs ready. Run Build_Qonic_Release.bat")
 
 
 if __name__ == "__main__":

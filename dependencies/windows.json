@@ -307,10 +307,6 @@
     "sha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
     "url": "https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp/final0.ckpt"
   },
-  "ffmpeg.zip": {
-    "sha256": "49b28c5f16addd40239a66949973458769b7056fb7752c30ac0d53389d09a552",
-    "url": "https://github.com/GyanD/codexffmpeg/releases/download/8.1.1/ffmpeg-8.1.1-full_build.zip"
-  },
   "madmom.zip": {
     "sha256": "337bb9ffc569ceb01f8999285ac05953c467a5d4b49eb28b19ef14253883bc1c",
     "url": "https://codeload.github.com/CPJKU/madmom/zip/27f032e8947204902c675e5e341a3faf5dc86dae"
@@ -322,5 +318,9 @@
   "models-LICENSE": {
     "sha256": "4ab453b7c3b87cfb097e6a1535b0660f2b5adf775be15651b70e3aa1cf7b1757",
     "url": "https://raw.githubusercontent.com/CPJKU/madmom_models/7e3dc1b0cad499792767074d03c38b194b9b0a79/LICENSE"
+  },
+  "intelopenmp.redist.win.2026.2.0.864.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/intelopenmp.redist.win/2026.2.0.864/intelopenmp.redist.win.2026.2.0.864.nupkg",
+    "sha256": "7dcc973c7a672aca8117a86eb6d9693ddda5879ebc8a5f1a8f6d2fd47eddfd82"
   }
 }

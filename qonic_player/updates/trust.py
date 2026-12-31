@@ -46,13 +46,12 @@ class Source:
         return HTTPSConnection(parsed.netloc, timeout=12)
 
 
-# Public route only. The numeric asset namespace and the independent update
-# publisher must be bound together after the release owner approves them.
+# Stable GitHub repository and update publisher.
 REPOSITORY = "CherryQ-aber/Qonic-Player"
 RELEASES = f"https://github.com/{REPOSITORY}/releases"
 INDEX = RELEASES + "/latest/download/update.json"
-REPOSITORY_ID = None
-PUBLISHER = None
+REPOSITORY_ID = 1519488025
+PUBLISHER = "fc6a0998d7aeaf0b1c1098c0adf6150ac67126826dbfc9f47133d6d19a287dec"
 
 
 def package_url(version):

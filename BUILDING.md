@@ -1,10 +1,10 @@
 # 从源码构建 Qonic Player 1.0.0
 
-下面的命令在 Windows x64 的 PowerShell 中执行。它们生成本机可运行的开发版本。无需 Git、账号、发布私钥或另一个项目。构建脚本不签发更新，也不会上传文件。当前公开的内容为源码，开发构建包含外部取得的运行库，分发成品前须履行[第三方条款](THIRD_PARTY_NOTICES.md)。
+下面的命令在 Windows x64 的 PowerShell 中执行。它们生成本机可运行的开发版本。无需仓库访问权、账号或发布私钥，构建媒体工具需要 Git for Windows 的 Bash。构建脚本不签发更新，也不会上传文件。本快照对应 1.0.0 正式版。构建包含外部取得的运行库，分发成品前须履行[第三方条款](THIRD_PARTY_NOTICES.md)。
 
 ## 1　准备工具
 
-把源码完整解压到本地可写的短路径。建议根目录不超过 60 个字符，至少预留 10 GB 可用空间，安装工具的空间另计。不要使用目录联接、网络盘或其他项目的环境。
+把源码完整解压到本地可写的短路径。建议根目录不超过 60 个字符，至少预留 12 GB 可用空间，安装工具的空间另计。不要使用目录联接、网络盘或其他项目的环境。
 
 | 工具 | 用途 |
 | --- | --- |
@@ -32,12 +32,14 @@ py -3.14 -m venv .venv
 
 ## 2　获取依赖
 
+安装 Git for Windows。默认取其 `usr/bin` 目录，其他位置用 `QONIC_GIT_USR_BIN` 指定。额外的 [媒体输入](dependencies/media.json)锁定 22 个编译工具包和 4 个源码包。`fetch` 仅在专用临时目录内构建 FFmpeg、FFprobe、x264、zlib 和 NV 编码头文件。可用 `QONIC_MEDIA_WORK` 指定尚不存在的短英文无空格目录，默认 `build/media-src`。日志在该目录的 `build.log`。保留 VS x64 Redist 下同级的 CRT、CXXAMP 和 OpenMP 原件。原环境内的轮包不改动。
+
 ```powershell
 .\.venv\Scripts\python.exe -B -X utf8 -m scripts.release.fetch
 .\.venv\Scripts\python.exe -B -X utf8 -m pytest -q
 ```
 
-首次需要网络。[下载锁](dependencies/windows.json)逐项记录 60 个轮包和 6 个其他输入的公开地址及 SHA-256。默认缓存为 `build/downloads`。可先加 `--download-only`，将校验后的缓存拷到另一台机器，再用 `--offline --cache "完整缓存目录"` 代替联网准备。仅使用可信目录。下载失败可重试，摘要变化时停止并核实上游版本，保留旧缓存以便比较。
+首次需要网络。[下载锁](dependencies/windows.json)逐项记录 60 个轮包和 6 个其他输入（含 Intel NuGet 原包）的公开地址及 SHA-256。默认缓存为 `build/downloads`。可先加 `--download-only`，将校验后的缓存拷到另一台机器，再用 `--offline --cache "完整缓存目录"` 代替联网准备。仅使用可信目录。下载失败可重试，摘要变化时停止并核实上游版本，保留旧缓存以便比较。
 
 - 包括 CPython 嵌入式运行库、Qt for Python 6.12.1、FFmpeg、CPU 版 PyTorch、Beat This! 和 Final0。使用下载锁离线安装轮包，编译固定版本的 madmom 代码。只取模型子模块的初始化文件和许可，不取其训练权重。
 - `scripts/release/pins.json` 独立约束最终使用的分发文件和 CRT。madmom 的本机编译结果按已验证的源码重新记录摘要。`player` 和 `engine` 使用各自的嵌入式运行环境及搜索路径。
@@ -47,7 +49,7 @@ py -3.14 -m venv .venv
 
 ```powershell
 $env:QONIC_BUILD_UNATTENDED = '1'
-.\Build_Qonic_Release.bat --candidate
+.\Build_Qonic_Release.bat
 ```
 
 如果当前盘空间不足，可在运行前将 `$env:QONIC_BUILD_OUTPUT` 设置为另一块本地磁盘上已存在的空文件夹绝对路径。环境、依赖及其缓存仍在源码目录。输出根下的 `build` 和 `dist` 专供本次构建使用。
@@ -59,7 +61,7 @@ $env:QONIC_BUILD_UNATTENDED = '1'
 | `dist/Qonic-1.0.0-Desktop-<标识>/Qonic Player/QonicPlayer.exe` | 本地运行，必须保留整个程序目录 |
 | 同目录的 `QonicRecovery.exe`、`QonicUpdater.exe` | 恢复启动和更新辅助程序。后者由播放器调用 |
 | `QonicPlayer-1.0.0-win-x64.zip`、`SHA256SUMS.txt` | 开发构建及其文件校验表 |
-| `inventory.json`、`update.unsigned.json` | 组件统计与未签名的更新草稿。更新来源未绑定 |
+| `inventory.json`、`update.unsigned.json` | 组件统计与未签名的更新草稿。清单草稿只用于本机检查 |
 
 **首次试运行建议使用独立 Windows 测试用户。** 直接双击会使用当前用户的桌面档案。可先用下面的方式运行隔离的启动检查，把参数换成实际路径。
 
@@ -82,4 +84,4 @@ $receipt = Read-Host '粘贴上一步输出的 Receipt 值'
 
 修改 QML 后重新构建即可。着色器源码、共享 GLSL 和 QSB 都位于 `qml/shaders`。变更着色器时，在开发副本运行 `.\.venv\Scripts\python.exe -B -m scripts.build_visual_shaders`，检查生成文件和清单，再运行测试。纹理索引在 [dependencies/artwork.json](dependencies/artwork.json)。桌面标识来自源文件摘要。编译器、构建环境和时间会影响二进制，开发构建不具有官方签发身份。
 
-项目入口为 `main.py`。播放和音乐库见 `qonic_player/playback` 与 `qonic_player/library`，节奏服务见 `qonic_player/app/services/rhythm_phase12`，扩展管理与运行见 `qonic_player/extension_host`，更新校验与回滚见 `qonic_player/updates`。更新采用独立发布者信任配置，修改版应使用自己的分发身份，不得冒用官方来源。
+项目入口为 `main.py`。播放和音乐库见 `qonic_player/playback` 与 `qonic_player/library`，节奏服务见 `qonic_player/app/services/rhythm_phase12`，扩展管理与运行见 `qonic_player/extension_host`，更新校验与回滚见 `qonic_player/updates`。更新采用独立发布者信任配置，官方客户端仅信任独立发行库 1519488025 与桌面公钥 SHA-256 指纹 `fc6a0998d7aeaf0b1c1098c0adf6150ac67126826dbfc9f47133d6d19a287dec`。构建时只需要公开的信任配置。自编译包没有发布者签名，使用原配置将只接收官方后续版本。如需离线开发版本，将 `qonic_player/updates/trust.py` 的 `REPOSITORY_ID` 和 `PUBLISHER` 均改为 `None`，构建时加 `--candidate`。修改版应使用自己的分发身份，不得冒用官方来源。

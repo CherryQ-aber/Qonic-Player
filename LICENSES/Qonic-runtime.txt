@@ -1,0 +1,31 @@
+Qonic Player 1.0.0
+Copyright (c) 2026 Cherry Q and contributors
+
+Qonic Player is free software. You may redistribute it and/or modify it under
+the GNU General Public License as published by the Free Software Foundation,
+either version 3 or (at your option) any later version. The program is
+distributed without any warranty, including merchantability or fitness for
+a particular purpose. See GPL-3.0-only.txt for the version 3 license.
+
+Additional permission under GNU GPL version 3 section 7
+
+For the project-owned code in sidecar.py, beat_grid_resolver.py,
+beat_timeline.py and grid_evidence.py under qonic_player/app/services/rhythm_phase12,
+the copyright holder grants additional permission to convey the resulting
+combination when this code runs in the independent inference process with
+the unmodified Windows x64 libiomp5md.dll and libiompstubs5md.dll from Intel
+OpenMP 2026.2.0.864 under the Intel Simplified Software License (October 2022).
+This permission extends only to the rights the grantor holds in these files.
+It does not relicense third-party works, other modules or extensions.
+
+Intel OpenMP Runtime Library. Copyright Intel Corporation.
+See Intel-OpenMP.txt and Intel-third-party-programs.txt. Those terms apply to
+the Intel binaries. The rights to replace and debug LGPL components remain.
+Microsoft runtime libraries are unmodified Visual C++ redistributables.
+The project grants no trademark, third-party content or patent rights.
+
+Source and installation information
+The accompanying Qonic-Player-1.0.0-source.zip contains the source snapshot,
+BUILDING.md, dependencies/, LICENSES/ and the installer and update sources.
+See LICENSES/127.txt for Qt archives and dependencies/media.json for the
+separate FFmpeg build. A local candidate does not have an active update feed.

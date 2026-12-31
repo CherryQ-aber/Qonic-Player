@@ -23,10 +23,13 @@ def test_visual_assets():
 
 
 def test_update_policy():
-    assert trust.SOURCE is None
-    check_config(candidate=True)
+    assert trust.SOURCE is not None
+    assert trust.REPOSITORY_ID == 1519488025
+    check_config(candidate=False)
     with pytest.raises(ValueError):
-        check_config(candidate=False)
+        check_config(candidate=True)
+    trust.SOURCE.check(trust.INDEX, "manifest")
+    trust.SOURCE.check(trust.package_url(_host.VERSION), "asset")
     assert trust.package_url(_host.VERSION).startswith(f"https://github.com/{trust.REPOSITORY}/releases/download/")
 
 

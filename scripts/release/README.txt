@@ -1,7 +1,8 @@
 Qonic Player 1.0.0 · Windows x64
 Cherry Q
 
-本地开发构建。请自行核实文件来源、许可和未安装的可选图片。
+正式下载与源码 https://github.com/CherryQ-aber/Qonic-Player/releases/tag/v1.0.0
+本版未进行 Windows 代码签名。请核对下载页 SHA-256。更新清单另行签名。
 
 首次使用
 安装版可从开始菜单打开，也可以运行安装目录下 Player\QonicPlayer.exe。

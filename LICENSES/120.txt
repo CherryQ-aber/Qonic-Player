@@ -16,9 +16,9 @@ LGPL version 2.1 or later
 --prefix=/c/FFmpeg-n9.0.2/build/msvc/installed --disable-programs --disable-doc --disable-debug --enable-network --disable-lzma --enable-pic --disable-vulkan --disable-v4l2-m2m --disable-decoder=truemotion1 --disable-avdevice --disable-avfilter --enable-zlib --extra-cflags=-I/c/zlib-1.3.1/build/amd64 --extra-ldflags='-LIBPATH:/c/zlib-1.3.1/build/amd64' --toolchain=msvc --enable-shared --disable-static
 
 ffmpeg.exe -version
-ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
-built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
-configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 16.2.0 (Rev9, Built by MSYS2 project)
+configuration: --prefix=/qonic --arch=x86_64 --target-os=mingw32 --disable-autodetect --enable-static --disable-shared --enable-gpl --enable-version3 --enable-libx264 --enable-ffnvcodec --enable-nvenc --enable-zlib --enable-w32threads --disable-pthreads --disable-debug --disable-doc --disable-ffplay --extra-cflags=-I../out/include --extra-ldflags=-L../out/lib --extra-ldflags=-static --extra-ldflags='-Wl,--no-insert-timestamp' --pkg-config-flags=--static
 libavutil      60. 26.101 / 60. 26.101
 libavcodec     62. 28.101 / 62. 28.101
 libavformat    62. 12.101 / 62. 12.101
@@ -45,115 +45,35 @@ along with ffmpeg.  If not, see <http://www.gnu.org/licenses/>.
 
 ffmpeg.exe -buildconf
 configuration:
+    --prefix=/qonic
+    --arch=x86_64
+    --target-os=mingw32
+    --disable-autodetect
+    --enable-static
+    --disable-shared
     --enable-gpl
     --enable-version3
-    --enable-static
-    --disable-w32threads
-    --disable-autodetect
-    --enable-cairo
-    --enable-fontconfig
-    --enable-iconv
-    --enable-gnutls
-    --enable-lcms2
-    --enable-libxml2
-    --enable-gmp
-    --enable-bzlib
-    --enable-lzma
-    --enable-libsnappy
-    --enable-zlib
-    --enable-librist
-    --enable-libsrt
-    --enable-libssh
-    --enable-libzmq
-    --enable-avisynth
-    --enable-libbluray
-    --enable-libcaca
-    --enable-libdvdnav
-    --enable-libdvdread
-    --enable-sdl2
-    --enable-libaribb24
-    --enable-libaribcaption
-    --enable-libdav1d
-    --enable-libdavs2
-    --enable-libopenjpeg
-    --enable-libquirc
-    --enable-libuavs3d
-    --enable-libxevd
-    --enable-libzvbi
-    --enable-liboapv
-    --enable-libqrencode
-    --enable-librav1e
-    --enable-libsvtav1
-    --enable-libvvenc
-    --enable-libwebp
     --enable-libx264
-    --enable-libx265
-    --enable-libxavs2
-    --enable-libxeve
-    --enable-libxvid
-    --enable-libaom
-    --enable-libjxl
-    --enable-libsvtjpegxs
-    --enable-libvpx
-    --enable-mediafoundation
-    --enable-libass
-    --enable-frei0r
-    --enable-libfreetype
-    --enable-libfribidi
-    --enable-libharfbuzz
-    --enable-liblensfun
-    --enable-libvidstab
-    --enable-libvmaf
-    --enable-libzimg
-    --enable-amf
-    --enable-cuda-llvm
-    --enable-cuvid
-    --enable-dxva2
-    --enable-d3d11va
-    --enable-d3d12va
     --enable-ffnvcodec
-    --enable-libvpl
-    --enable-nvdec
     --enable-nvenc
-    --enable-vaapi
-    --enable-libshaderc
-    --enable-vulkan
-    --enable-libplacebo
-    --enable-opencl
-    --enable-libcdio
-    --enable-openal
-    --enable-libgme
-    --enable-libmodplug
-    --enable-libopenmpt
-    --enable-libopencore-amrwb
-    --enable-libmp3lame
-    --enable-libshine
-    --enable-libtheora
-    --enable-libtwolame
-    --enable-libvo-amrwbenc
-    --enable-libcodec2
-    --enable-libilbc
-    --enable-libgsm
-    --enable-liblc3
-    --enable-libopencore-amrnb
-    --enable-libopus
-    --enable-libspeex
-    --enable-libvorbis
-    --enable-ladspa
-    --enable-libbs2b
-    --enable-libflite
-    --enable-libmysofa
-    --enable-librubberband
-    --enable-libsoxr
-    --enable-chromaprint
-    --enable-whisper
+    --enable-zlib
+    --enable-w32threads
+    --disable-pthreads
+    --disable-debug
+    --disable-doc
+    --disable-ffplay
+    --extra-cflags=-I../out/include
+    --extra-ldflags=-L../out/lib
+    --extra-ldflags=-static
+    --extra-ldflags='-Wl,--no-insert-timestamp'
+    --pkg-config-flags=--static
 
 Exiting with exit code 0
 
 ffprobe.exe -version
-ffprobe version 8.1.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
-built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
-configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers
+built with gcc 16.2.0 (Rev9, Built by MSYS2 project)
+configuration: --prefix=/qonic --arch=x86_64 --target-os=mingw32 --disable-autodetect --enable-static --disable-shared --enable-gpl --enable-version3 --enable-libx264 --enable-ffnvcodec --enable-nvenc --enable-zlib --enable-w32threads --disable-pthreads --disable-debug --disable-doc --disable-ffplay --extra-cflags=-I../out/include --extra-ldflags=-L../out/lib --extra-ldflags=-static --extra-ldflags='-Wl,--no-insert-timestamp' --pkg-config-flags=--static
 libavutil      60. 26.101 / 60. 26.101
 libavcodec     62. 28.101 / 62. 28.101
 libavformat    62. 12.101 / 62. 12.101
@@ -178,105 +98,25 @@ along with ffprobe.  If not, see <http://www.gnu.org/licenses/>.
 
 ffprobe.exe -buildconf
 configuration:
+    --prefix=/qonic
+    --arch=x86_64
+    --target-os=mingw32
+    --disable-autodetect
+    --enable-static
+    --disable-shared
     --enable-gpl
     --enable-version3
-    --enable-static
-    --disable-w32threads
-    --disable-autodetect
-    --enable-cairo
-    --enable-fontconfig
-    --enable-iconv
-    --enable-gnutls
-    --enable-lcms2
-    --enable-libxml2
-    --enable-gmp
-    --enable-bzlib
-    --enable-lzma
-    --enable-libsnappy
-    --enable-zlib
-    --enable-librist
-    --enable-libsrt
-    --enable-libssh
-    --enable-libzmq
-    --enable-avisynth
-    --enable-libbluray
-    --enable-libcaca
-    --enable-libdvdnav
-    --enable-libdvdread
-    --enable-sdl2
-    --enable-libaribb24
-    --enable-libaribcaption
-    --enable-libdav1d
-    --enable-libdavs2
-    --enable-libopenjpeg
-    --enable-libquirc
-    --enable-libuavs3d
-    --enable-libxevd
-    --enable-libzvbi
-    --enable-liboapv
-    --enable-libqrencode
-    --enable-librav1e
-    --enable-libsvtav1
-    --enable-libvvenc
-    --enable-libwebp
     --enable-libx264
-    --enable-libx265
-    --enable-libxavs2
-    --enable-libxeve
-    --enable-libxvid
-    --enable-libaom
-    --enable-libjxl
-    --enable-libsvtjpegxs
-    --enable-libvpx
-    --enable-mediafoundation
-    --enable-libass
-    --enable-frei0r
-    --enable-libfreetype
-    --enable-libfribidi
-    --enable-libharfbuzz
-    --enable-liblensfun
-    --enable-libvidstab
-    --enable-libvmaf
-    --enable-libzimg
-    --enable-amf
-    --enable-cuda-llvm
-    --enable-cuvid
-    --enable-dxva2
-    --enable-d3d11va
-    --enable-d3d12va
     --enable-ffnvcodec
-    --enable-libvpl
-    --enable-nvdec
     --enable-nvenc
-    --enable-vaapi
-    --enable-libshaderc
-    --enable-vulkan
-    --enable-libplacebo
-    --enable-opencl
-    --enable-libcdio
-    --enable-openal
-    --enable-libgme
-    --enable-libmodplug
-    --enable-libopenmpt
-    --enable-libopencore-amrwb
-    --enable-libmp3lame
-    --enable-libshine
-    --enable-libtheora
-    --enable-libtwolame
-    --enable-libvo-amrwbenc
-    --enable-libcodec2
-    --enable-libilbc
-    --enable-libgsm
-    --enable-liblc3
-    --enable-libopencore-amrnb
-    --enable-libopus
-    --enable-libspeex
-    --enable-libvorbis
-    --enable-ladspa
-    --enable-libbs2b
-    --enable-libflite
-    --enable-libmysofa
-    --enable-librubberband
-    --enable-libsoxr
-    --enable-chromaprint
-    --enable-whisper
+    --enable-zlib
+    --enable-w32threads
+    --disable-pthreads
+    --disable-debug
+    --disable-doc
+    --disable-ffplay
+    --extra-cflags=-I../out/include
+    --extra-ldflags=-L../out/lib
+    --extra-ldflags=-static
+    --extra-ldflags='-Wl,--no-insert-timestamp'
+    --pkg-config-flags=--static

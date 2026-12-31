@@ -29,8 +29,6 @@ def revision(*, candidate=False):
             or Path(sys.prefix).resolve() != ROOT / ".venv"):
         raise ValueError("Use CPython 3.14.5 Windows x64 in .venv")
     check_config(candidate=candidate)
-    if not candidate:
-        raise ValueError("This snapshot only produces offline developer builds. Use --candidate.")
     data = sha256()
     inputs = set(runtime_sources())
     for folder in ("scripts", "dependencies", "LICENSES"):

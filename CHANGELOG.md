@@ -2,7 +2,7 @@
 
 ## 1.0.0 · Windows x64
 
-首次开放 1.0.0 源码，包含桌面播放器、扩展 SDK 和 Windows 构建工具。可执行成品另行发布，进度见 [Releases](https://github.com/CherryQ-aber/Qonic-Player/releases)。
+[首次稳定发行](https://github.com/CherryQ-aber/Qonic-Player/releases/tag/v1.0.0)，提供安装器、免安装 ZIP、扩展 SDK、程序源码、第三方对应源码与文件校验表。
 
 - **本地音乐**　按歌曲、专辑、艺术家和文件夹浏览，创建歌单、搜索、查看歌词，切换音频输出。
 - **沉浸播放**　可选经典或柔边玻璃外观，搭配节奏分析、实时频谱、唱片、地平线、织界等不同场景。

@@ -3,8 +3,12 @@ from hashlib import sha256
 from .selection import ROOT
 
 NOTICES = {
+    "Qonic-runtime.txt": "716c8adde5dd3113dcfaf46629ace9885d9d6cb3f2c165fd6a583d51a1c02bfe",
+    "Intel-OpenMP.txt": "6c00ae54b2a610ea009e0f5c5d3aa79023eb694c7fb72857654c53c6e99d7c97",
+    "Intel-third-party-programs.txt": "f8ce918fe7311ce279e68380a2e233f8a42b1cd3dda8f4c48d6de97a0255c1d7",
+    "Media-runtime.txt": "c2af85309070b99a8b53f47138ddd67aa9934c58443cbf0148296b73ed9329e6",
     "Qt-attributions.txt": "5390a6c73823ed0cf9e9fdb76b628bd24b561b9fd7257a83c9e10a186c999237",
-    "Chromium-PDF-attributions.txt": "a362e0ba4fd2b01bf55f0e564712580d4798580478ad7a4d4edddc599ecfa41e",
+    "Chromium-PDF-attributions.txt": "62b8981b628146bc10b290a122a124b51539fc4b7efa4bc4d4cfe01ef49591cf",
     "MPL-2.0.txt": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
     "Qt-source-index.txt": "e1dfa7b3c45c34750a57f338567c23f425227bd840cc62bb1a91685b0d312d02",
 }
@@ -15,7 +19,7 @@ def notice(name):
                "LGPL-2.1-only.txt": "123", "LGPL-3.0-only.txt": "124",
                "Qt-attributions.txt": "126", "MPL-2.0.txt": "125",
                "Chromium-PDF-attributions.txt": "119", "Qt-source-index.txt": "127"}
-    return ROOT / "LICENSES" / (content[name] + ".txt")
+    return ROOT / "LICENSES" / (content[name] + ".txt" if name in content else name)
 
 
 def notices():
@@ -50,7 +54,7 @@ def codec_notices(app):
                                           stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
             text = raw.decode("utf8").replace("\r", "").strip()
             if flag == "-version" and not all(x in text for x in (
-                    "8.1.1-full_build", "--enable-static", "--enable-gpl", "--enable-version3")):
+                    "version 8.1.1 ", "--enable-libx264", "--enable-nvenc", "--enable-static", "--enable-gpl", "--enable-version3")):
                 raise ValueError("Reassess CLI codec licensing")
             parts.extend(("\n" + name + " " + flag, text))
     return ("\n".join(parts) + "\n").encode()

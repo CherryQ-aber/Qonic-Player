@@ -48,7 +48,7 @@ def transfer(app, archive, manifest):
     files = json.loads((app / "files.json").read_bytes())["files"]
     files["files.json"] = {"bytes": (app / "files.json").stat().st_size, "sha256": manifest, "origin": "Qonic"}
     groups, packed, deps = Counter(), Counter(), Counter()
-    with ZipFile(archive, "x", compression=ZIP_DEFLATED, compresslevel=5) as z:
+    with ZipFile(archive, "x", compression=ZIP_DEFLATED, compresslevel=1) as z:
         for name in sorted(files):
             z.write(app / name, f"{app.name}/{name}")
     with ZipFile(archive) as z:

@@ -16,10 +16,6 @@ HERE = Path(__file__).resolve().parent
 CACHE = ROOT / "build/release-inputs"
 PYTHON = "3.14.5"
 EMBED = "ba6bd811c4eedb19195cf275770ef127e893d63701e24152606e2cb76f6d876a"
-MEDIA = {
-    "ffmpeg.exe": "09948d4cdd0650da6ff5a87577469f2a218dc2615ae379f8f734d24c49de0f73",
-    "ffprobe.exe": "a6618e99bb58869ded3c6f37b53aa1a8d701c3591dbb7b5b317d47369c112be2",
-}
 CRT = "14.52.37025"
 SITES = ("player", "engine")
 INFERENCE = {
@@ -148,10 +144,11 @@ def inputs():
     if sha(py) != EMBED:
         raise ValueError("Changed embedded Python")
     model = CACHE / "final0.ckpt"
-    media = CACHE
+    from .media import binaries
+    from .native import select
     yield "engine/final0.ckpt", "Final0", Input(model, MODEL)
-    for name, digest in MEDIA.items():
-        yield f"media/{name}", "Gyan FFmpeg 8.1.1", Input(media / name, digest)
+    for path, digest in binaries():
+        yield f"media/{path.name}", "FFmpeg 8.1.1 source build", Input(path, digest)
     for name, digest in LICENSES.items():
         yield f"licenses/{name}", "SPDX", Input(notice(name), digest)
     for channel in SITES:
@@ -178,5 +175,6 @@ def inputs():
                 raise ValueError(f"Check copyright files for {name}")
             records.append(f"{name}=={dist.version}\t{license_id(dist)}\t{source}\t{', '.join(sorted(notices))}")
             for rel, item in selected_files.items():
-                yield f"{channel}/packages/{rel.as_posix()}", f"{name}=={dist.version}", item
+                path, digest = select(channel, rel, item, crt)
+                yield f"{channel}/packages/{rel.as_posix()}", f"{name}=={dist.version}", Input(path, digest)
         yield f"licenses/{channel}.tsv", "Notices", ("\n".join(records) + "\n").encode("utf-8-sig")
